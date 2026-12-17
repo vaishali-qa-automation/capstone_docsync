@@ -10,6 +10,9 @@ dist/
 .venv/
 venv/
 env/
+.mcp.json
+.env
+
 
 # Testing and coverage
 .pytest_cache/
@@ -30,3 +33,6 @@ Thumbs.db
 # Playwright / test output
 test-results/
 playwright-report/
+
+# Per-session pipeline state
+.claude/current-story
