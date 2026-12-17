@@ -1,0 +1,74 @@
+{
+  "permissions": {
+    "allow": [
+      "Read",
+      "Glob",
+      "Grep",
+      "Write(docs/**)",
+      "Edit(docs/**)",
+      "Write(src/**)",
+      "Edit(src/**)",
+      "Write(tests/**)",
+      "Edit(tests/**)",
+      "Write(CHANGELOG.md)",
+      "Edit(CHANGELOG.md)",
+      "Write(.claude/current-story)",
+      "Write(input/**)",
+      "Bash(mkdir:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git show:*)",
+      "Bash(git branch:*)",
+      "Bash(git checkout:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git remote:*)",
+      "Bash(pytest:*)",
+      "Bash(py -m pytest:*)",
+      "Bash(ruff:*)",
+      "Bash(py -m ruff:*)",
+      "Bash(pip-audit:*)",
+      "Bash(py .claude/scripts/jira_fetch.py:*)",
+      "Bash(py .claude/scripts/read_docx.py:*)"
+    ],
+    "ask": [
+      "Bash(git push:*)",
+      "mcp__github__push_files",
+      "mcp__github__create_pull_request",
+      "mcp__atlassian__jira_create_issue"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Bash(rm -rf:*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          { "type": "command", "command": "py \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard_bash.py\"" }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          { "type": "command", "command": "py \"$CLAUDE_PROJECT_DIR/.claude/hooks/post_edit.py\"" }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "py \"$CLAUDE_PROJECT_DIR/.claude/hooks/log_subagent.py\"" }
+        ]
+      }
+    ]
+  }
+}
